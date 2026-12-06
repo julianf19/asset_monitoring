@@ -1,0 +1,11 @@
+{
+	"version": "0.0.1",
+	"configurations": [
+		{
+			"name": "app",
+			"runtimeExecutable": "env",
+			"runtimeArgs": ["INGEST_TOKEN=dev-token", "PORT=3100", "DB_PATH=data/dev.db", "node", "build"],
+			"port": 3100
+		}
+	]
+}

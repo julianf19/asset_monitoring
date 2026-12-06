@@ -1,0 +1,5 @@
+# pnpm 11+ only runs dependency build scripts that are allowed here.
+allowBuilds:
+  better-sqlite3: true # native SQLite binding (server)
+  esbuild: true # Vite's bundler
+  '@serialport/bindings-cpp': true # serial port for tools/modbus.ts (dev only)

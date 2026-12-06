@@ -1,0 +1,31 @@
+{
+	"name": "asset-monitoring",
+	"version": "0.1.0",
+	"private": true,
+	"type": "module",
+	"scripts": {
+		"dev": "vite dev",
+		"build": "vite build",
+		"preview": "vite preview",
+		"check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
+		"test": "vitest run",
+		"simulate": "node scripts/simulate.mjs",
+		"modbus": "vite-node --config tools/vite.config.ts tools/modbus.ts --"
+	},
+	"devDependencies": {
+		"@sveltejs/adapter-node": "^5.2.0",
+		"@sveltejs/kit": "^2.20.0",
+		"@sveltejs/vite-plugin-svelte": "^6.0.0",
+		"@types/better-sqlite3": "^7.6.12",
+		"serialport": "^13.0.0",
+		"svelte": "^5.25.0",
+		"svelte-check": "^4.1.0",
+		"typescript": "^5.8.0",
+		"vite": "^7.0.0",
+		"vitest": "^3.2.0"
+	},
+	"dependencies": {
+		"better-sqlite3": "^12.0.0",
+		"uplot": "^1.6.31"
+	}
+}

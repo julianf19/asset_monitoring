@@ -1,0 +1,12 @@
+# Add to ~/proxy/Caddyfile on the server (and proxy/Caddyfile in the server repo).
+# The dashboard is behind basic auth; /api/ingest is left open for the router, which uses its own
+# token (INGEST_TOKEN). Password hash:
+#   cd ~/proxy && docker compose exec caddy caddy hash-password
+monitoring.julian-fickers.be {
+	encode zstd gzip
+	@ui not path /api/ingest
+	basic_auth @ui {
+		julian <paste the $2a$... hash here>
+	}
+	reverse_proxy asset-monitoring:3000
+}

@@ -1,0 +1,41 @@
+# Builds the Docker image when a version tag is pushed (git tag v1.2.0 && git push origin v1.2.0)
+# and publishes it to GitHub Container Registry as :v1.2.0 and :latest.
+# The server only pulls it (1 GB RAM is too little to build there).
+name: image
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+# One build at a time, in push order: two tags pushed together queue up, so :latest always ends
+# on the most recent one (cancel-in-progress would skip the older tag's image).
+concurrency:
+  group: image
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/setup-buildx-action@v3
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - uses: docker/build-push-action@v6
+        with:
+          context: .
+          # The Hetzner server is x86_64 (check with `uname -m`).
+          platforms: linux/amd64
+          push: true
+          tags: |
+            ghcr.io/${{ github.repository }}:latest
+            ghcr.io/${{ github.repository }}:${{ github.ref_name }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max

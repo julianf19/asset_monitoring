@@ -1,0 +1,23 @@
+# Heat pump monitoring, in /home/julian/asset-monitoring/ on the server (with .env and data/).
+# No published port: Caddy reaches it over the "web" network as asset-monitoring:3000.
+name: asset-monitoring
+
+services:
+  app:
+    image: ghcr.io/julianf19/asset-monitoring:latest
+    restart: unless-stopped
+    env_file:
+      - path: .env
+        required: false
+    volumes:
+      - ./data:/app/data
+    # Required on this server: containers otherwise get the host's 127.0.0.53 stub, which does not
+    # exist inside a container (no DNS at all).
+    dns: [1.1.1.1, 9.9.9.9]
+    networks:
+      web:
+        aliases: [asset-monitoring]
+
+networks:
+  web:
+    external: true # created by ~/proxy; start the proxy first
